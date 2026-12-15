@@ -1,0 +1,5 @@
+Moon textures: NASA Scientific Visualization Studio, "CGI Moon Kit" (https://svs.gsfc.nasa.gov/4720).
+Credit: NASA's Scientific Visualization Studio. Color: LROC; elevation: LOLA.
+Files: lroc_color_2k.jpg (albedo), ldem_3_8bit.jpg (elevation, 8 bit).
+
+File: disco.webp (17 KB). Derived from lroc_color_2k.jpg: the same sphere, tilt and cold tint that js/moon.js applies, baked as a 320 px disc so the loading screen can show the real Moon without waiting for Three.js or the 2k textures.

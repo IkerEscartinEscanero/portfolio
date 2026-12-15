@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iker Escartín · Desarrollador IA, web y multiplataforma</title>
+<meta name="description" content="Portfolio de Iker Escartín, desarrollador web y multiplataforma. Recorre un valle nocturno de flores y un árbol que muestra mi perfil, estudios, experiencia, habilidades y proyectos.">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kurale&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.154.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.154.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="valley" aria-hidden="true"><div class="js-canvas-container"></div></div>
+<div class="ui" id="ui">
+  <header>
+    <button type="button" class="sello-btn" id="sello" aria-label="Volver al inicio"><svg class="sello" aria-hidden="true" viewBox="24 16 196 196"><defs><linearGradient id="slo" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="190"><stop offset="0" stop-color="#fbe9b0"/><stop offset=".4" stop-color="#e2b75a"/><stop offset=".65" stop-color="#f3d58a"/><stop offset="1" stop-color="#a9742c"/></linearGradient><pattern id="slr" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><rect width="3.4" height="1.1" fill="#e2b75a"/></pattern><pattern id="slh" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><rect width="3.2" height="1.1" fill="#050c26" opacity=".38"/></pattern><g id="slL"><rect x="44" y="170" width="152" height="14" rx="7"/><rect x="68" y="68" width="24" height="108"/><rect x="56" y="68" width="48" height="14" rx="5"/><rect x="118" y="68" width="24" height="108"/><rect x="118" y="68" width="72" height="22" rx="9"/><rect x="118" y="110" width="56" height="20" rx="9"/><rect x="118" y="150" width="72" height="22" rx="9"/></g><g id="slS"><path d="M196 177L202.6 175.3L208.1 171.7L212.1 166.7L214.3 160.9L214.5 155L213 149.5L209.9 144.9L205.7 141.7L200.9 140L196 139.9L191.6 141.3L188 143.9L185.5 147.4L184.3 151.2L184.4 155L185.6 158.4L187.7 161L190.4 162.7L193.3 163.4L196 163.1L198.3 162.1L200 160.4L200.9 158.6L201.1 156.7L200.7 155L199.8 153.8"/><path d="M44 177L37.4 175.3L31.9 171.7L27.9 166.7L25.7 160.9L25.5 155L27 149.5L30.1 144.9L34.3 141.7L39.1 140L44 139.9L48.4 141.3L52 143.9L54.5 147.4L55.7 151.2L55.6 155L54.4 158.4L52.3 161L49.6 162.7L46.7 163.4L44 163.1L41.7 162.1L40 160.4L39.1 158.6L38.9 156.7L39.3 155L40.2 153.8"/></g><mask id="slc" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><g transform="translate(120 132) scale(.8) translate(-120 -122)"><use href="#slL" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/><use href="#slS" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/></g></mask></defs>
+      <g mask="url(#slc)"><path class="luna" transform="translate(120 112) scale(1.3) translate(-120 -120)" d="M124.4 50.1A70 70 0 1 0 184.4 147.5A58 58 0 1 1 124.4 50.1Z" fill="url(#slr)" stroke="url(#slo)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" opacity=".7"/></g>
+      <g transform="translate(120 132) scale(.8) translate(-120 -122)"><use href="#slL" fill="url(#slo)"/><use href="#slL" fill="url(#slh)"/><use href="#slS" fill="none" stroke="url(#slo)" stroke-width="7" stroke-linecap="round"/></g>
+      <path class="ch" d="M186 34Q186 50 202 50Q186 50 186 66Q186 50 170 50Q186 50 186 34Z" fill="#ffe7a3"/><circle cx="164" cy="32" r="2.4" fill="#ffd36e"/><circle cx="214" cy="76" r="2" fill="#ffd36e" opacity=".8"/></svg></button>
+    <button type="button" class="burger" id="burger" popovertarget="nav-menu" aria-label="Abrir menú de navegación"><span></span><span></span><span></span></button>
+    <nav id="nav-menu" class="nav-menu" popover aria-label="Principal" lang="es">
+      <ul>
+        <li style="--n:0"><button type="button" data-parada="raices"><b aria-hidden="true">01</b>Perfil</button></li>
+        <li style="--n:1"><button type="button" data-parada="tronco"><b aria-hidden="true">02</b>Estudios</button></li>
+        <li style="--n:2"><button type="button" data-parada="copa"><b aria-hidden="true">03</b>Experiencia</button></li>
+        <li style="--n:3"><button type="button" data-parada="cielo"><b aria-hidden="true">04</b>Habilidades</button></li>
+        <li style="--n:4"><button type="button" data-parada="proyectos"><b aria-hidden="true">05</b>Proyectos</button></li>
+        <li style="--n:5"><button type="button" data-parada="final"><b aria-hidden="true">06</b>Contacto</button></li>
+      </ul>
+      <div class="nav-ext">
+        <a href="https://github.com/IkerEscartinEscanero" target="_blank" rel="noopener noreferrer" aria-label="GitHub (se abre en otra pestaña)">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/iker-escart%C3%ADn-escanero/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (se abre en otra pestaña)">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <section class="hero">
+    <h1 aria-label="Desarrollador IA, web y multiplataforma">Desarrollador <span class="rota"><em style="--i:0" aria-hidden="true">IA</em><em style="--i:1" aria-hidden="true">web</em><em style="--i:2" aria-hidden="true">multiplataforma</em></span></h1>
+    <p class="sub"><svg class="mascota" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="mc-cuerpo" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#ffbf95"/><stop offset=".5" stop-color="#f08a5d"/><stop offset="1" stop-color="#bf5430"/></radialGradient><radialGradient id="mc-chispa" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffd36e"/></radialGradient></defs><ellipse cx="32" cy="61" rx="17" ry="2.6" fill="rgba(0,0,0,.3)"/><rect x="17" y="53" width="11" height="7" rx="3.5" fill="#b24c2b"/><rect x="36" y="53" width="11" height="7" rx="3.5" fill="#b24c2b"/><ellipse cx="9" cy="42" rx="4" ry="6.5" transform="rotate(25 9 42)" fill="#d9703f"/><g class="brazo-d"><ellipse cx="55" cy="42" rx="4" ry="6.5" transform="rotate(-25 55 42)" fill="#d9703f"/></g><path d="M10 51C8 31 17 18.5 32 18.5S56 31 54 51c0 4-4 6-8 6H18c-4 0-8-2-8-6Z" fill="url(#mc-cuerpo)"/><ellipse cx="32" cy="46" rx="13" ry="8.5" fill="#ffd9bd" opacity=".28"/><path d="M14.5 40C14.5 31 20 24.5 27.5 22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="17.5" cy="45" rx="3.4" ry="2.1" fill="#ff6f6f" opacity=".5"/><ellipse cx="46.5" cy="45" rx="3.4" ry="2.1" fill="#ff6f6f" opacity=".5"/><g class="ojos"><ellipse cx="24" cy="38.5" rx="3.4" ry="4.2" fill="#2a1410"/><ellipse cx="40" cy="38.5" rx="3.4" ry="4.2" fill="#2a1410"/><circle cx="25.2" cy="37" r="1.3" fill="#fff"/><circle cx="41.2" cy="37" r="1.3" fill="#fff"/><circle cx="23.2" cy="40.2" r=".6" fill="#fff" opacity=".8"/><circle cx="39.2" cy="40.2" r=".6" fill="#fff" opacity=".8"/></g><path d="M28.5 45.5Q32 49.5 35.5 45.5" fill="none" stroke="#2a1410" stroke-width="1.7" stroke-linecap="round"/><path class="chispa" d="M32 1 34.3 5.7 39 8 34.3 10.3 32 15 29.7 10.3 25 8 29.7 5.7Z" fill="url(#mc-chispa)"/><path d="M47 5.5 48 8 50.5 9 48 10 47 12.5 46 10 43.5 9 46 8Z" fill="#ffe9a8" opacity=".85"/></svg><span>Especializando en Claude</span></p>
+    <a class="go" href="#" id="go" aria-label="Ver mi trabajo"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </section>
+  <button class="back" id="back" type="button" lang="es">← Volver al valle</button>
+  <footer class="foot">© 2026 Iker Escartín</footer>
+  <div class="menu" id="menu" role="navigation" aria-label="Secciones" lang="es">
+    <button type="button" data-parada="raices"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-4.2 3-6.4 7-6.4s7 2.2 7 6.4Z"/></svg><span class="tag">Perfil</span></button>
+    <button type="button" data-parada="tronco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19.5 6 12 9 4.5 6Z"/><path d="M19.5 6v3.5"/><path d="M12 13.5V21c-2.5-1.4-6-1.6-9-.5V13c3-1.1 6.5-1 9 .5ZM12 13.5V21c2.5-1.4 6-1.6 9-.5V13c-3-1.1-6.5-1-9 .5Z"/></svg><span class="tag">Estudios</span></button>
+    <button type="button" data-parada="copa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 13c3 1.6 6 2.2 9 2.2s6-.6 9-2.2"/><rect x="10.7" y="12.2" width="2.6" height="3.2" rx=".7"/></svg><span class="tag">Experiencia</span></button>
+    <button type="button" data-parada="cielo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="1.7"/><circle cx="10.5" cy="6.5" r="1.7"/><circle cx="18.5" cy="11.5" r="1.7"/><circle cx="14.5" cy="19.5" r="1.1"/><path d="m6.3 15.4 3.5-7.2M12.1 7.2l5 3.3M17.6 13.1l-2.2 5.3"/></svg><span class="tag">Habilidades</span></button>
+    <button type="button" data-parada="proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.27 3.88 10.55 1.7h2.9l.28 2.18A8.3 8.3 0 0 1 16.52 5.04L18.26 3.69l2.05 2.05-1.35 1.74A8.3 8.3 0 0 1 20.12 10.27L22.3 10.55v2.9l-2.18.28A8.3 8.3 0 0 1 18.96 16.52l1.35 1.74-2.05 2.05-1.74-1.35A8.3 8.3 0 0 1 13.73 20.12L13.45 22.3h-2.9l-.28-2.18A8.3 8.3 0 0 1 7.48 18.96L5.74 20.31 3.69 18.26 5.04 16.52A8.3 8.3 0 0 1 3.88 13.73L1.7 13.45v-2.9l2.18-.28A8.3 8.3 0 0 1 5.04 7.48L3.69 5.74 5.74 3.69 7.48 5.04A8.3 8.3 0 0 1 10.27 3.88Z"/><path d="M10.2 14.2c-1.2-.9-1.6-2-1.6-3.1a3.4 3.4 0 0 1 6.8 0c0 1.1-.4 2.2-1.6 3.1v1.1h-3.6ZM10.8 17h2.4"/></svg><span class="tag">Proyectos</span></button>
+    <button type="button" data-parada="final"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7.2 8.5 6.3 8.5-6.3"/></svg><span class="tag">Contacto</span></button>
+  </div>
+  <div class="corner"><svg class="mouse" viewBox="0 0 24 36" aria-hidden="true"><rect x="2" y="1.5" width="20" height="33" rx="10"/><path d="M12 1.5v17"/><rect class="wheel" x="9.8" y="6.2" width="4.4" height="7" rx="2.2"/></svg><span id="hint" lang="es">Desliza para explorar</span><i></i>
+    <button class="sound" id="sound" aria-pressed="true" aria-label="Ambient sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="m16 10 4 4m0-4-4 4"/></svg></button>
+  </div>
+  <div id="lights" lang="es" inert></div>
+  <div id="sky" lang="es" inert><p class="sky-hint">Selecciona una y descubre una habilidad</p></div>
+  <section id="projects" lang="es" aria-label="Proyectos" hidden inert></section>
+  <section id="leaf" lang="es" aria-label="Contacto" hidden inert>
+    <svg width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="leaf-clip" clipPathUnits="objectBoundingBox"><path transform="scale(.01 .016)" d="M9,34 C11,20 26,5 50,5 C70,5 83,11 91,19 Q96,24 100,26 Q95,31 88,40 C78,53 56,60 38,57 C20,54 10,45 9,34Z"/></clipPath><linearGradient id="leaf-stroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#5fe3f0"/><stop offset=".55" stop-color="#7f9bff"/><stop offset="1" stop-color="#c3a2ff"/></linearGradient></svg>
+    <div class="leaf-glass"></div>
+    <svg class="leaf-line" viewBox="0 0 100 62.5" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M1,39 Q5,37 9,34 M9,34 C11,20 26,5 50,5 C70,5 83,11 91,19 Q96,24 100,26 Q95,31 88,40 C78,53 56,60 38,57 C20,54 10,45 9,34Z"/><path class="rib" d="M9,34 C35,34 62,31 99,26"/><path d="M20,33.5 Q23,20 32,10M34,33 Q39,19 52,7.5M48,32.2 Q55,18 70,9M62,31 Q70,21 83,15M76,29 Q83,24 91,19.5M26,33.8 Q27,45 36,54M40,32.7 Q44,46 56,57M54,31.8 Q60,44 74,52M68,30.5 Q76,36 84,38"/></svg>
+    <div class="leaf-body">
+      <h2></h2>
+      <a></a>
+      <div class="leaf-actions"><button type="button" class="leaf-copy"><span>Copiar</span><span aria-hidden="true">✓ Copiado</span></button></div>
+      <p aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+<div class="loader" id="loader">
+  <i class="loader-aurora"></i>
+  <i class="loader-ff" style="--x:18%;--y:62%;--dx:60px;--dy:-40px;--d:7s;--s:0s"></i>
+  <i class="loader-ff" style="--x:30%;--y:30%;--dx:-50px;--dy:50px;--d:9s;--s:-2s"></i>
+  <i class="loader-ff" style="--x:72%;--y:58%;--dx:-70px;--dy:-60px;--d:8s;--s:-4s"></i>
+  <i class="loader-ff" style="--x:82%;--y:30%;--dx:40px;--dy:60px;--d:10s;--s:-1s"></i>
+  <i class="loader-ff" style="--x:46%;--y:70%;--dx:80px;--dy:-30px;--d:6.5s;--s:-3s"></i>
+  <i class="loader-ff" style="--x:58%;--y:18%;--dx:-40px;--dy:40px;--d:8.5s;--s:-5s"></i>
+  <i class="loader-ff" style="--x:9%;--y:40%;--dx:50px;--dy:30px;--d:11s;--s:-6s"></i>
+  <i class="loader-ff" style="--x:91%;--y:52%;--dx:-60px;--dy:-30px;--d:9.5s;--s:-2.5s"></i>
+  <svg class="loader-hills" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C220 70 380 120 560 90c200-35 340 40 540 10 200-30 360 10 500-20v220H0z" fill="#0b1a45"/><path d="M0 220c200-60 420-10 640-40s400 35 620 5c160-20 260 5 340-10v125H0z" fill="#050c26"/></svg>
+  <div class="loader-box">
+    <canvas class="loader-moon" width="320" height="320" aria-hidden="true"></canvas>
+    <p class="loader-name">Iker Escartín</p>
+    <progress class="loader-line" aria-label="Cargando el portfolio"></progress>
+    <p class="loader-msg" id="loader-msg" role="status">Cargando portfolio…</p>
+    <button type="button" class="loader-retry" hidden>Reintentar</button>
+  </div>
+</div>
+<dialog id="card" lang="es" closedby="any"></dialog>
+
+<script>
+// El cargador avisa si tarda (8 s) y si falla la descarga de un módulo (p. ej. three.js desde el CDN); no depende de ningún módulo para poder avisar.
+(() => {
+  const l = document.getElementById('loader'), m = document.getElementById('loader-msg'), r = l.querySelector('.loader-retry');
+  let fail; // tras un fallo de descarga, los avisos por tiempo no lo pisan
+  const say = (t, retry, f) => { if (l.classList.contains('gone') || fail) return; fail = f; m.textContent = t; r.hidden = !retry; };
+  r.onclick = () => location.reload();
+  // la luna se dibuja en un Worker (js/loader-moon.js): el hilo principal está ocupado montando la escena y congelaría su sombra; sin OffscreenCanvas queda la luna llena, quieta
+  const c = l.querySelector('.loader-moon'), src = new URL('assets/luna/disco.webp', document.baseURI).href;
+  let w;
+  try {
+    const o = c.transferControlToOffscreen();
+    w = new Worker('js/loader-moon.js', { type: 'module' });
+    w.postMessage({ canvas: o, src, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches }, [o]);
+  } catch {}
+  if (!w) c.style.background = `url(${src}) center/contain no-repeat`;
+  l.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') { w?.terminate(); l.remove(); } }); // fuera del DOM al terminar el fundido: sus animaciones no siguen vivas bajo la escena
+  setTimeout(() => say('Está tardando más de lo normal. Comprueba tu conexión.', true), 8000);
+  addEventListener('error', e => { if (e.target instanceof HTMLScriptElement) say('No se ha podido cargar el portfolio. Comprueba tu conexión.', true, true); }, true);
+})();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

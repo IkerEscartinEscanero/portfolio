@@ -1,0 +1,12 @@
+# Solo se sube lo que la web necesita para funcionar (lista blanca): lo demás (tests, fuentes de Blender, herramientas, ajustes del editor) se queda en local.
+# shortcut: si añades un archivo o carpeta nuevos en la raíz, hay que listarlos aquí con «!» o git no los verá.
+/*
+!/.gitignore
+!/index.html
+!/assets/
+/assets/logo/propuestas/
+!/js/
+!/styles/
+!/blender/
+/blender/*
+!/blender/ruta.json
