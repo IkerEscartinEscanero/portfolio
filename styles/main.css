@@ -96,7 +96,7 @@ body.tree .back{opacity:1;visibility:visible;transition:opacity .8s ease}
    impediría que las etiquetas (también de cristal) desenfocaran el fondo. */
 .menu{--b:max(34px,calc(44*var(--u)));z-index:3;position:absolute;right:calc(44*var(--u));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:calc(6*var(--u));padding:8px;border-radius:99px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 body.tree .menu{opacity:1;visibility:visible;transition:opacity .8s ease .4s}
-.menu::before,.menu .tag,.burger,.nav-menu,#star-card,.leaf-glass,.project,.p-switch,.p-table,.p-tools li::after{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(8,10,24,.34);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 8px 32px rgba(0,0,20,.45),0 0 26px rgba(110,120,255,.16),inset 0 1px 0 rgba(255,255,255,.22)}
+.menu::before,.menu .tag,.burger,.nav-menu,#star-card,.leaf-glass,.project,.p-switch,.p-table{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(8,10,24,.34);border:1px solid rgba(190,200,255,.28);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 8px 32px rgba(0,0,20,.45),0 0 26px rgba(110,120,255,.16),inset 0 1px 0 rgba(255,255,255,.22)}
 .menu::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1}
 .menu button{position:relative;display:grid;place-items:center;width:var(--b);height:var(--b);border-radius:50%;transition:background .25s,box-shadow .25s,color .25s}
 .menu svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -195,7 +195,7 @@ progress.loader-line:indeterminate::-moz-progress-bar{display:none;background:no
 .p-more{display:grid;place-items:center end;width:100%;height:100%;padding:0 3px 0 0;border:0;background:none;color:inherit;font-size:10px;font-weight:500;letter-spacing:.02em;opacity:.8;transition:opacity .25s}
 .p-more::before{content:"";position:absolute;inset:0} /* toda la ficha es pulsable */
 .p-tools li.more:hover .p-more,.p-more:focus-visible{opacity:1}
-.p-tools li::after{content:attr(data-name);position:absolute;z-index:2;bottom:calc(100% + 6px);left:50%;padding:5px 10px;border-radius:99px;white-space:nowrap;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translate(-50%,4px);transition:opacity .15s,transform .15s;pointer-events:none}
+.p-tools li::after{content:attr(data-name);background:#0d1024;border:1px solid rgba(190,200,255,.5);color:var(--cream);box-shadow:0 4px 14px rgba(0,0,20,.6);position:absolute;z-index:2;bottom:calc(100% + 6px);left:50%;padding:5px 10px;border-radius:99px;white-space:nowrap;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translate(-50%,4px);transition:opacity .15s,transform .15s;pointer-events:none}
 .p-tools li:hover::after{opacity:1;transform:translate(-50%,0)}
 .p-tools li.more::after{display:none} /* «+N» no es una herramienta: sin etiqueta de nombre */
 .p-tools svg{display:block;width:16px;height:16px;fill:currentColor;opacity:.8;transition:opacity .25s}

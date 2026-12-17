@@ -62,7 +62,7 @@ export const SKILLS = [
   { id: 'metodo', name: 'Método', skills: [
     { id: 'organizado', label: 'Organizado', text: 'Planifico y sigo las tareas con orden.' },
     { id: 'iniciativa', label: 'Iniciativa', text: 'Propongo y empiezo sin esperar a que me lo pidan.' },
-    { id: 'flexible', label: 'Flexible', text: 'Me adapto a los cambios de plan y de herramientas.' },
+    { id: 'flexible', label: 'Adaptable', text: 'Me adapto a los cambios de plan y de herramientas.' },
   ] },
   { id: 'curiosidad', name: 'Curiosidad', skills: [
     { id: 'aprender', label: 'Interés por aprender', text: 'Siempre estoy aprendiendo algo nuevo.' },
